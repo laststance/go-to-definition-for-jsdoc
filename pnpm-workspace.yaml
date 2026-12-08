@@ -2,7 +2,7 @@ allowBuilds:
   esbuild: true
   "@vscode/vsce-sign": false
 overrides:
-  "@vscode/vsce>minimatch": 11.0.9
+  "@vscode/vsce>minimatch": 11.0.10
 update:
   ignoreDeps:
     - "@types/vscode"
