@@ -44,4 +44,4 @@ function run(command, args) {
 }
 
 run("pnpm", ["exec", "vsce", "publish", "--packagePath", vsixPath]);
-run("pnpm", ["dlx", "ovsx", "publish", vsixPath]);
+run("pnpm", ["exec", "ovsx", "publish", vsixPath]);

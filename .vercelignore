@@ -4,6 +4,7 @@ out
 src
 scripts
 .vscode
+.github
 coverage
 README.md
 CHANGELOG.md

@@ -1,4 +1,5 @@
 .git/**
+.github/**
 .serena/**
 .idea/**
 .vercel/**
