@@ -60,9 +60,14 @@ To try the extension locally, open this folder in VS Code and run the `Run Go To
 
 ## Publishing
 
-```sh
-pnpm run package
-pnpm run publish:stores
-```
+The [Release workflow](https://github.com/laststance/go-to-definition-for-jsdoc/blob/main/.github/workflows/release.yml) publishes the same VSIX to the VS Code Marketplace and Open VSX with trusted publishing (OIDC), so it needs no stored token.
 
-Publishing reads `VSCE_PAT` and `OVSX_PAT` from 1Password through `.env.1password`.
+1. Open a pull request titled `chore(release): <version>` that updates `version` in `package.json` and adds a `## <version>` entry to `CHANGELOG.md`.
+2. Squash-merge it and keep the title. The title starts the release.
+3. Approve the `release` environment on the run page. The workflow then publishes to both stores and creates the `v<version>` tag and GitHub Release.
+
+If a job fails, use **Re-run failed jobs**; a store that already has the version is skipped. To check the sign-in to both stores without publishing, run `gh workflow run release.yml --ref main`.
+
+Both stores trust only `release.yml` in the `release` environment of this repository. Renaming either one stops publishing until the store settings match again.
+
+If the workflow cannot publish, `pnpm run publish:stores` publishes from a maintainer machine. It reads `VSCE_PAT` and `OVSX_PAT` from 1Password through `.env.1password`. Microsoft [retires global Personal Access Tokens on January 27, 2027](https://devblogs.microsoft.com/devops/retirement-of-global-personal-access-tokens-in-azure-devops/), so `VSCE_PAT` stops working then.
